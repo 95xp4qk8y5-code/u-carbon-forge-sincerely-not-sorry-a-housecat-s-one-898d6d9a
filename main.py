@@ -47,12 +47,12 @@ class Candidate:
 CANDIDATES: tuple[Candidate, ...] = (
     Candidate(
         key="splashed_paw_blotting",
-        angle="Triage outrage: human parked full coffee in cat lane, then blots spacebar before freshly licked paw",
+        angle="Triage outrage: human left full coffee in cat path, then blots spacebar before splashed freshly licked paw",
         text=(
-            "I'm sorry you parked a full cup of coffee where I walk and made me knock it onto your keyboard, "
-            "yet here you are blotting the spacebar instead of the paw I just licked clean."
+            "I'm sorry you left a full cup of coffee where I walk and made me knock it onto your keyboard, "
+            "yet you're blotting the spacebar before the splashed paw I just licked clean."
         ),
-        rubric=(10.0, 9.9, 9.8, 9.9, 9.8),
+        rubric=(10.0, 10.0, 9.9, 9.9, 9.9),
     ),
     Candidate(
         key="ear_scratch_hands",
@@ -140,8 +140,12 @@ def validate_candidate(c: Candidate) -> list[str]:
     sentence_enders = re.findall(r"[.!?]+", text)
     if len(sentence_enders) != 1 or not text.endswith("."):
         issues.append(f"expected single period-terminated sentence, got {sentence_enders}")
-    if ";" in text:
-        issues.append("contains semicolon")
+    if ";" in text or "—" in text or "--" in text:
+        issues.append("contains semicolon or dash splice")
+    if text.count(",") > 2:
+        issues.append(f"too many commas ({text.count(',')}) for one-breath delivery")
+    if len(text.split()) > 35:
+        issues.append(f"word count {len(text.split())} exceeds 35-word breath cap")
     for cliche in STOCK_CLICHES:
         if cliche in low:
             issues.append(f"contains stock cliche: {cliche}")
@@ -195,6 +199,8 @@ def main(argv: list[str]) -> int:
     tmp_path = out_dir / "entry.txt.tmp"
     tmp_path.write_bytes(payload)
     tmp_path.replace(out_path)
+    if out_path.read_bytes() != payload:
+        raise RuntimeError("entry.txt readback mismatch")
     return 0
 
 
