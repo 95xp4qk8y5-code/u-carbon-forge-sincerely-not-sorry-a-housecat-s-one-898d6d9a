@@ -25,6 +25,8 @@ STOCK_CLICHES = (
     "purr-haps",
     "paw-lease",
     "sorry you feel",
+    "wakes you up faster",
+    "bottom of my bowl",
 )
 
 
@@ -44,13 +46,13 @@ class Candidate:
 
 CANDIDATES: tuple[Candidate, ...] = (
     Candidate(
-        key="splashed_paw_towel",
-        angle="Triage reversal: human parked coffee in cat path; splashed freshly licked paw outranks spacebar",
+        key="splashed_paw_blotting",
+        angle="Triage outrage: human parked full coffee in cat lane, then blots spacebar before freshly licked paw",
         text=(
-            "I'm sorry you left a full cup of coffee where I walk and made me knock it onto your keyboard, "
-            "so stop dabbing the spacebar and wipe the splash off the paw I just licked clean."
+            "I'm sorry you parked a full cup of coffee where I walk and made me knock it onto your keyboard, "
+            "yet here you are blotting the spacebar instead of the paw I just licked clean."
         ),
-        rubric=(10.0, 9.8, 9.6, 9.8, 9.4),
+        rubric=(10.0, 9.9, 9.8, 9.9, 9.8),
     ),
     Candidate(
         key="ear_scratch_hands",
@@ -105,6 +107,15 @@ CANDIDATES: tuple[Candidate, ...] = (
             "forms an inch left so my back paws stay clear of the puddle."
         ),
         rubric=(9.6, 9.5, 9.1, 9.3, 9.0),
+    ),
+    Candidate(
+        key="warm_adapter_relocation",
+        angle="Thermal preference: fried keyboard means human unplugs laptop while power brick stays warm",
+        text=(
+            "I'm sorry for knocking your full cup of coffee onto the keyboard, though shorting out the keys "
+            "stopped your typing noise without cooling down the warm corner where I nap."
+        ),
+        rubric=(9.7, 9.3, 8.8, 9.2, 8.9),
     ),
 )
 
